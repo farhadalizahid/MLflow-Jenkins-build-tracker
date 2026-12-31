@@ -1,0 +1,18 @@
+#!/bin/bash
+
+START=$(date +%s)
+
+# Simulate build and deployment
+echo "Running build simulation..."
+sleep $((RANDOM % 5 + 2))  # simulate build time (2–6 sec)
+
+echo "Running deployment simulation..."
+sleep $((RANDOM % 4 + 2))  # simulate deploy time (2–5 sec)
+
+END=$(date +%s)
+DURATION=$((END - START))
+
+# Log data to CSV
+mkdir -p ~/mlflow-ci-logs
+echo "$(date),$DURATION" >> ~/mlflow-ci-logs/build_times.csv
+echo "Build+Deploy Time: $DURATION seconds"
